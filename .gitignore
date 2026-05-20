@@ -1,0 +1,7 @@
+/data/infospecies_data/
+/data/normalized_rasters/
+data/old_species_data/
+/models/
+/__pycache__/
+/wandb/
+/figures/
