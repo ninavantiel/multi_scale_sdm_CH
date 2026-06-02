@@ -1,11 +1,30 @@
 # README file for code associated with the manuscript "Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups"
 
-This repository contains code and scripts for training and evaluating multi-scale and multimodal models for species distribution modeling, as well as for visualizing the data and results. Below is an overview of the key files and their purposes.
+This repository contains code used in the study of scale effects in deep learning-based species distribution models (SDMs). Using a CNN-based multi-species modelling framework, we model the occurrence of 2390 plant and 1006 animal species (amphibians, butterflies, beetles, and mammals) across Switzerland, using bioclimatic, edaphic, and remote sensing predictors. By varying patch size to capture environmental context at different spatial scales, we compare single- and multi-scale model variants across predictor groups and taxonomic groups. Attribution methods are used to assess the relative contribution of different scales and predictor groups to model predictions. 
 
 This readme file contains information on:
 - Scripts
 - How to run the scripts
-- Requirements 
+- Requirements
+
+The results of the study were published in the manuscript "Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups" by van Tiel et al. in 2026 in Ecological Informatics.
+
+📄 Paper → https://doi.org/10.1016/j.ecoinf.2026.103799
+💻 Code archive (Zenodo) → https://doi.org/10.5281/zenodo.15745163
+⚖️ Model weights (Zenodo) → https://doi.org/10.5281/zenodo.20509507
+
+If you use this code, please cite the following publication:
+
+```
+@article{van2026multi,
+  title={Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups},
+  author={van Tiel, Nina and Zbinden, Robin and Vanalli, Chiara and Kellenberger, Benjamin and Pellissier, Lo{\"\i}c and Tuia, Devis},
+  journal={Ecological Informatics},
+  pages={103799},
+  year={2026},
+  publisher={Elsevier}
+}
+```
 
 ## Scripts
 
@@ -17,7 +36,7 @@ This readme file contains information on:
         - -d or --modeldir: Path to the directory in which the model run directories are stored
     - Outputs:
         - Logs of training, validation loss and validation median AUC and run time are saved at each epoch saved in ``[modeldir]/[run_name]/logs.csv``
-        - Model checkpoints are saved for the last epoch and the one obtaining the best validation median AUC saved in ``[modeldir]/[run_name]/last.pth`` and ``[modeldir]/[run_name]/best_val_auc.pth``,respectively
+        - Model checkpoints are saved for the last epoch and the one obtaining the best validation median AUC saved in ``[modeldir]/[run_name]/last.pth`` and ``[modeldir]/[run_name]/best_val_auc.pth``, respectively
         - List of validation AUC for all species for the last epoch and the one obtaining the best validation median AUC saved in ``[modeldir]/[run_name]/auc_list_last.npy`` and ``[modeldir]/[run_name]/auc_list_best_val_auc.npy``, respectively
   
 - **calculate_test_auc.py**: Script to calculate the Area Under the Curve (AUC) for test datasets
@@ -49,17 +68,17 @@ This readme file contains information on:
      - Command line arguments:
         - -r or --raster_dir: Path to directory containing rasters to preprocess 
         - -o or --output_dir: Path to the directory in which to save normalised rasters
-        - -s or --select: Raster to select whithin directory (default: "all")
+        - -s or --select: Raster to select within directory (default: "all")
         - -n or --nan_value: Value to replace by nan in rasters (default: 0)
     - Outputs:
         - Preprocessed rasters saved in ``output_dir``
 
 
-- **data/prep_infospecies_data.py**: Script for preparing species data for modeling. Hard-coded, no command line arguments.
+- **data/prep_infospecies_data.py**: Script for preparing species data for modelling. Hard-coded, no command line arguments.
     - Outputs:
         - CSV file with taxon_id and corresponding taxon name saved in ``data/infospecies_data/infospecies_data_prepped/taxa_names.csv``
         - CSV files with location in raster indices (x and y) and list of observed taxa (taxon_id) for training, validation and test data saved in ``data/infospecies_data/infospecies_data_prepped/data_aggregated_[train/val/test].csv``
-        - CSV file with location in raster indices (x and y) and list of observed taxa (taxon_id) of 5000 location sampled on a grid (for model interpretation) saved in ``infospecies_data/infospecies_data_prepped/data_aggregated_5k_sample.csv``
+        - CSV file with location in raster indices (x and y) and list of observed taxa (taxon_id) of 5000 locations sampled on a grid (for model interpretation) saved in ``infospecies_data/infospecies_data_prepped/data_aggregated_5k_sample.csv``
 
 - **data/prep_infospecies_taxa_info.ipynb**: Jupyter notebook for preparing taxonomic information for species.
     - Output:
@@ -71,19 +90,19 @@ This readme file contains information on:
 
 - **Dataset.py**: Contains utilities for loading and preprocessing datasets. 
 
-- **models.py**: Defines the neural network architectures used for species distribution modeling.
+- **models.py**: Defines the neural network architectures used for species distribution modelling.
 
 - **losses.py**: Implements custom loss functions for training the models.
 
 ### Visualization
-- **plot_data.ipynb**: Jupyter notebook for visualizing input data.
+- **plot_data.ipynb**: Jupyter notebook for visualising input data.
 
-- **plot_results.ipynb**: Jupyter notebook for visualizing model results and performance metrics.
+- **plot_results.ipynb**: Jupyter notebook for visualising model results and performance metrics.
 
 ## How to Run
 
 1. Prepare the data:
-    - Pre-process enivronmental raster files using ``preprocess_rasters.py``. Each group of predictors is in a separate directory, so the script should be run of each of the directories. 
+    - Pre-process environmental raster files using ``preprocess_rasters.py``. Each group of predictors is in a separate directory, so the script should be run on each of the directories. 
         - Example: ``preprocess_rasters.py -r [path_to_bioclim/soil/rs_dir] -o normalized_rasters/sweco25/[bioclim/soil/rs]``
     - Run ``prep_infospecies_data.py`` and ``prep_infospecies_taxa_info.ipynb`` to preprocess the species data.
 
@@ -97,7 +116,7 @@ This readme file contains information on:
     - Use calculate_gradients_features_preds.py for interpretability analysis.
         - Example: ``python calculate_gradients_features_preds.py -r bioclimsoilrs_15 -d models/ -p data/data_aggregated_5k_sample.csv -e best`` will run the script for the model defined in the configuration file ``models/bioclim_15/config.json`` saved at the epoch with maximum validation median AUC and the samples in the file ``data/data_aggregated_5k_sample.csv``
 
-4. Visualize results:
+4. Visualise results:
     - Use ``plot_data.ipynb`` to generate plot of the data
     - Use ``plot_results.ipynb`` to generate plots of model performance.
 
