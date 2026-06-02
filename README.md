@@ -10,7 +10,9 @@ This readme file contains information on:
 The results of the study were published in the manuscript "Multi-scale neural networks enhance species distribution modelling across predictors and taxonomic groups" by van Tiel et al. in 2026 in Ecological Informatics.
 
 📄 Paper → https://doi.org/10.1016/j.ecoinf.2026.103799
+
 💻 Code archive (Zenodo) → https://doi.org/10.5281/zenodo.15745163
+
 ⚖️ Model weights (Zenodo) → https://doi.org/10.5281/zenodo.20509507
 
 If you use this code, please cite the following publication:
